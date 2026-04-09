@@ -1,0 +1,252 @@
+.auth-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(28, 26, 22, 0.55);
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.auth-modal-content {
+  background: white;
+  border-radius: 28px;
+  width: 100%;
+  max-width: 440px;
+  overflow: hidden;
+  box-shadow: 0 24px 80px rgba(28, 26, 22, 0.2);
+}
+
+.auth-modal-header {
+  background: linear-gradient(135deg, #E8830A, #E05A3A);
+  padding: 32px 36px 28px;
+  color: white;
+  position: relative;
+}
+
+.auth-modal-icon {
+  font-size: 36px;
+  margin-bottom: 8px;
+}
+
+.auth-modal-title {
+  font-family: 'Fraunces', serif;
+  font-size: 26px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.auth-modal-subtitle {
+  opacity: 0.85;
+  font-size: 14px;
+  margin-top: 6px;
+}
+
+.auth-modal-close-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: white;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.auth-modal-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+}
+
+.auth-modal-tab-btn {
+  flex: 1;
+  padding: 16px;
+  background: none;
+  border: none;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.auth-modal-tab-btn.active {
+  border-bottom: 2.5px solid var(--amber);
+  color: var(--amber-dark);
+  font-weight: 600;
+}
+
+.auth-modal-tab-btn.inactive {
+  border-bottom: 2.5px solid transparent;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.auth-modal-form-container {
+  padding: 28px 36px 32px;
+}
+
+.auth-modal-form-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.auth-modal-error-text {
+  font-size: 12px;
+  color: var(--coral);
+  margin-top: 4px;
+  display: block;
+}
+
+.auth-modal-password-wrapper {
+  position: relative;
+}
+
+.auth-modal-password-input {
+  padding-right: 40px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.auth-modal-password-toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  font-size: 16px;
+}
+
+.auth-modal-pet-type-container {
+  display: flex;
+  gap: 12px;
+}
+
+.auth-modal-pet-type-btn {
+  flex: 1;
+  padding: 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.auth-modal-pet-type-btn.active {
+  background: var(--amber-light);
+  border: 1.5px solid var(--amber);
+  color: var(--amber-dark);
+}
+
+.auth-modal-pet-type-btn.inactive {
+  background: white;
+  border: 1.5px solid var(--border);
+  color: var(--text);
+}
+
+.auth-modal-remember-me-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: -8px;
+}
+
+.auth-modal-remember-me-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.auth-modal-checkbox {
+  width: 14px;
+  height: 14px;
+  accent-color: var(--amber);
+}
+
+.auth-modal-forgot-password {
+  font-size: 13px;
+  color: var(--amber);
+  text-decoration: none;
+}
+
+.auth-modal-submit-btn {
+  width: 100%;
+  padding: 14px;
+  font-size: 16px;
+  margin-top: 4px;
+}
+
+.auth-modal-submit-btn:disabled {
+  opacity: 0.7;
+}
+
+.auth-modal-divider {
+  display: flex;
+  align-items: center;
+  margin: 4px 0;
+  gap: 12px;
+}
+
+.auth-modal-divider-line {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.auth-modal-divider-text {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.auth-modal-google-btn {
+  width: 100%;
+  padding: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  color: var(--text);
+  transition: all 0.2s;
+}
+
+.auth-modal-google-btn:disabled {
+  opacity: 0.7;
+}
+
+.auth-modal-footer {
+  text-align: center;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.auth-modal-switch-btn {
+  background: none;
+  border: none;
+  color: var(--amber);
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 14px;
+  font-family: 'DM Sans', sans-serif;
+}

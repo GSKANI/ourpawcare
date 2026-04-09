@@ -1,4 +1,5 @@
 import { useState } from "react";
+import "./AuthModal.css";
 
 export default function AuthModal({ tab, setTab, onClose, setUser }) {
   const [form, setForm] = useState({ name: "", email: "", phone: "", password: "", petType: "dog" });
@@ -30,73 +31,34 @@ export default function AuthModal({ tab, setTab, onClose, setUser }) {
   const set = (k, v) => setForm(prev => ({ ...prev, [k]: v }));
 
   return (
-    <div style={{
-      position: "fixed", inset: 0,
-      background: "rgba(28,26,22,0.55)",
-      zIndex: 500,
-      display: "flex", alignItems: "center", justifyContent: "center",
-      padding: 24
-    }} onClick={onClose}>
-      <div
-        style={{
-          background: "white",
-          borderRadius: 28,
-          width: "100%",
-          maxWidth: 440,
-          overflow: "hidden",
-          boxShadow: "0 24px 80px rgba(28,26,22,0.2)"
-        }}
-        onClick={e => e.stopPropagation()}
-      >
+    <div className="auth-modal-overlay" onClick={onClose}>
+      <div className="auth-modal-content" onClick={e => e.stopPropagation()}>
         {/* Header */}
-        <div style={{
-          background: "linear-gradient(135deg, #E8830A, #E05A3A)",
-          padding: "32px 36px 28px",
-          color: "white", position: "relative"
-        }}>
-          <div style={{ fontSize: 36, marginBottom: 8 }}>🐾</div>
-          <h2 style={{ fontFamily: "Fraunces,serif", fontSize: 26, fontWeight: 700, margin: 0 }}>
+        <div className="auth-modal-header">
+          <div className="auth-modal-icon">🐾</div>
+          <h2 className="auth-modal-title">
             {tab === "login" ? "Welcome Back!" : "Join PawCare"}
           </h2>
-          <p style={{ opacity: 0.85, fontSize: 14, marginTop: 6 }}>
+          <p className="auth-modal-subtitle">
             {tab === "login" ? "Sign in to manage your pet services" : "Create your account and book your first appointment"}
           </p>
-          <button
-            onClick={onClose}
-            style={{
-              position: "absolute", top: 16, right: 16,
-              background: "rgba(255,255,255,0.2)", border: "none",
-              color: "white", width: 32, height: 32,
-              borderRadius: "50%", cursor: "pointer", fontSize: 16,
-              display: "flex", alignItems: "center", justifyContent: "center"
-            }}
-          >×</button>
+          <button className="auth-modal-close-btn" onClick={onClose}>×</button>
         </div>
 
         {/* Tabs */}
-        <div style={{ display: "flex", borderBottom: "1px solid var(--border)" }}>
+        <div className="auth-modal-tabs">
           {[["login", "Log In"], ["signup", "Sign Up"]].map(([t, label]) => (
             <button
               key={t}
               onClick={() => { setTab(t); setErrors({}); }}
-              style={{
-                flex: 1,
-                padding: "16px",
-                background: "none",
-                border: "none",
-                borderBottom: tab === t ? "2.5px solid var(--amber)" : "2.5px solid transparent",
-                color: tab === t ? "var(--amber-dark)" : "var(--text-muted)",
-                fontFamily: "DM Sans,sans-serif",
-                fontSize: 15, fontWeight: tab === t ? 600 : 400,
-                cursor: "pointer", transition: "all 0.2s"
-              }}
+              className={`auth-modal-tab-btn ${tab === t ? "active" : "inactive"}`}
             >{label}</button>
           ))}
         </div>
 
         {/* Form */}
-        <div style={{ padding: "28px 36px 32px" }}>
-          <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+        <div className="auth-modal-form-container">
+          <div className="auth-modal-form-fields">
             {tab === "signup" && (
               <div>
                 <label>Full Name</label>
@@ -106,7 +68,7 @@ export default function AuthModal({ tab, setTab, onClose, setUser }) {
                   placeholder="Your name"
                   style={{ borderColor: errors.name ? "var(--coral)" : undefined }}
                 />
-                {errors.name && <span style={{ fontSize: 12, color: "var(--coral)", marginTop: 4, display: "block" }}>{errors.name}</span>}
+                {errors.name && <span className="auth-modal-error-text">{errors.name}</span>}
               </div>
             )}
 
@@ -119,7 +81,7 @@ export default function AuthModal({ tab, setTab, onClose, setUser }) {
                 placeholder="you@example.com"
                 style={{ borderColor: errors.email ? "var(--coral)" : undefined }}
               />
-              {errors.email && <span style={{ fontSize: 12, color: "var(--coral)", marginTop: 4, display: "block" }}>{errors.email}</span>}
+              {errors.email && <span className="auth-modal-error-text">{errors.email}</span>}
             </div>
 
             {tab === "signup" && (
@@ -135,45 +97,35 @@ export default function AuthModal({ tab, setTab, onClose, setUser }) {
 
             <div>
               <label>Password</label>
-              <div style={{ position: "relative" }}>
+              <div className="auth-modal-password-wrapper">
                 <input
                   type={showPassword ? "text" : "password"}
                   value={form.password}
                   onChange={e => set("password", e.target.value)}
                   placeholder="••••••••"
-                  style={{ borderColor: errors.password ? "var(--coral)" : undefined, paddingRight: 40, width: "100%", boxSizing: "border-box" }}
+                  className="auth-modal-password-input"
+                  style={{ borderColor: errors.password ? "var(--coral)" : undefined }}
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  style={{
-                    position: "absolute", right: 12, top: "50%", transform: "translateY(-50%)",
-                    background: "none", border: "none", cursor: "pointer", color: "var(--text-muted)", fontSize: 16
-                  }}
+                  className="auth-modal-password-toggle"
                 >
                   {showPassword ? "👁️‍🗨️" : "👁️"}
                 </button>
               </div>
-              {errors.password && <span style={{ fontSize: 12, color: "var(--coral)", marginTop: 4, display: "block" }}>{errors.password}</span>}
+              {errors.password && <span className="auth-modal-error-text">{errors.password}</span>}
             </div>
 
             {tab === "signup" && (
               <div>
                 <label>I have a</label>
-                <div style={{ display: "flex", gap: 12 }}>
+                <div className="auth-modal-pet-type-container">
                   {[["dog", "🐕 Dog"], ["cat", "🐈 Cat"], ["both", "🐾 Both"]].map(([val, label]) => (
                     <button
                       key={val}
                       onClick={() => set("petType", val)}
-                      style={{
-                        flex: 1, padding: "10px",
-                        background: form.petType === val ? "var(--amber-light)" : "white",
-                        border: `1.5px solid ${form.petType === val ? "var(--amber)" : "var(--border)"}`,
-                        borderRadius: 10, cursor: "pointer",
-                        fontFamily: "DM Sans,sans-serif", fontSize: 13, fontWeight: 500,
-                        color: form.petType === val ? "var(--amber-dark)" : "var(--text)",
-                        transition: "all 0.2s"
-                      }}
+                      className={`auth-modal-pet-type-btn ${form.petType === val ? "active" : "inactive"}`}
                     >{label}</button>
                   ))}
                 </div>
@@ -181,37 +133,31 @@ export default function AuthModal({ tab, setTab, onClose, setUser }) {
             )}
 
             {tab === "login" && (
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: -8 }}>
-                <label style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13, color: "var(--text-muted)", cursor: "pointer" }}>
-                  <input type="checkbox" checked={rememberMe} onChange={() => setRememberMe(!rememberMe)} style={{ width: 14, height: 14, accentColor: "var(--amber)" }} />
+              <div className="auth-modal-remember-me-row">
+                <label className="auth-modal-remember-me-label">
+                  <input type="checkbox" className="auth-modal-checkbox" checked={rememberMe} onChange={() => setRememberMe(!rememberMe)} />
                   Remember me
                 </label>
-                <a href="#" style={{ fontSize: 13, color: "var(--amber)", textDecoration: "none" }}>Forgot password?</a>
+                <a href="#" className="auth-modal-forgot-password">Forgot password?</a>
               </div>
             )}
 
             <button
-              className="btn-primary"
-              style={{ width: "100%", padding: "14px", fontSize: 16, marginTop: 4, opacity: loading ? 0.7 : 1 }}
+              className="btn-primary auth-modal-submit-btn"
               onClick={handleSubmit}
               disabled={loading}
             >
               {loading ? "⏳ Please wait..." : tab === "login" ? "Sign In →" : "Create Account →"}
             </button>
 
-            <div style={{ display: "flex", alignItems: "center", margin: "4px 0", gap: 12 }}>
-              <div style={{ flex: 1, height: 1, background: "var(--border)" }} />
-              <span style={{ fontSize: 12, color: "var(--text-muted)", fontWeight: 500, textTransform: "uppercase" }}>Or</span>
-              <div style={{ flex: 1, height: 1, background: "var(--border)" }} />
+            <div className="auth-modal-divider">
+              <div className="auth-modal-divider-line" />
+              <span className="auth-modal-divider-text">Or</span>
+              <div className="auth-modal-divider-line" />
             </div>
 
             <button
-              style={{
-                width: "100%", padding: "12px", fontSize: 15, fontWeight: 600,
-                background: "white", border: "1px solid var(--border)", borderRadius: 12,
-                display: "flex", alignItems: "center", justifyContent: "center", gap: 10,
-                cursor: "pointer", color: "var(--text)", transition: "all 0.2s"
-              }}
+              className="auth-modal-google-btn"
               onClick={() => {
                 setLoading(true);
                 setTimeout(() => {
@@ -231,11 +177,11 @@ export default function AuthModal({ tab, setTab, onClose, setUser }) {
               Continue with Google
             </button>
 
-            <div style={{ textAlign: "center", fontSize: 14, color: "var(--text-muted)" }}>
+            <div className="auth-modal-footer">
               {tab === "login" ? "Don't have an account? " : "Already have an account? "}
               <button
+                className="auth-modal-switch-btn"
                 onClick={() => { setTab(tab === "login" ? "signup" : "login"); setErrors({}); }}
-                style={{ background: "none", border: "none", color: "var(--amber)", fontWeight: 600, cursor: "pointer", fontSize: 14, fontFamily: "DM Sans,sans-serif" }}
               >
                 {tab === "login" ? "Sign up" : "Log in"}
               </button>

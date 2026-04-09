@@ -1,4 +1,5 @@
 import { useState } from "react";
+import "./MarketPlace.css";
 
 const listings = [
   { id: 1, name: "Bruno", type: "dog", breed: "Labrador Retriever", age: "3 months", price: 22000, location: "Anna Nagar, Chennai", gender: "Male", vaccinated: true, imgUrl: "https://images.unsplash.com/photo-1596492784531-6e6eb5ea9993?auto=format&fit=crop&w=400&q=80", color: "#FFF3DC", seller: "Raj Breeders" },
@@ -42,32 +43,32 @@ export default function MarketPlace({ user, openAuth }) {
       </div>
 
       {/* Controls */}
-      <div style={{ display: "flex", flexDirection: "column", gap: 16, marginBottom: 32 }}>
-        <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center", justifyContent: "space-between" }}>
-          <div style={{ display: "flex", gap: 8 }}>
+      <div className="marketplace-controls">
+        <div className="marketplace-controls-row">
+          <div className="marketplace-filter-group">
             {[["all", "All Pets"], ["dog", "🐕 Dogs"], ["cat", "🐈 Cats"]].map(([val, label]) => (
-              <button key={val} onClick={() => setFilter(val)} style={{
-                background: filter === val ? "var(--amber)" : "white",
-                color: filter === val ? "white" : "var(--text-muted)",
-                border: `1.5px solid ${filter === val ? "var(--amber)" : "var(--border)"}`,
-                padding: "9px 18px", borderRadius: 50,
-                fontFamily: "DM Sans,sans-serif", fontSize: 14, fontWeight: 500, cursor: "pointer", transition: "all 0.2s"
-              }}>{label}</button>
+              <button 
+                key={val} 
+                onClick={() => setFilter(val)} 
+                className={`marketplace-filter-btn ${filter === val ? 'active' : 'inactive'}`}
+              >
+                {label}
+              </button>
             ))}
           </div>
           
-          <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
+          <div className="marketplace-search-group">
             <input 
               type="text" 
               placeholder="🔍 Search breeds..." 
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
-              style={{ width: "220px", padding: "9px 16px", borderRadius: 50, border: "1.5px solid var(--border)", outline: "none", fontFamily: "DM Sans,sans-serif", fontSize: 14 }}
+              className="marketplace-search-input"
             />
             <select
               value={sortBy}
               onChange={e => setSortBy(e.target.value)}
-              style={{ width: "auto", padding: "9px 14px", fontSize: 14, borderRadius: 50, border: "1.5px solid var(--border)" }}
+              className="marketplace-sort-select"
             >
               <option value="newest">Newest First</option>
               <option value="price-low">Price: Low to High</option>
@@ -82,67 +83,43 @@ export default function MarketPlace({ user, openAuth }) {
       </div>
 
       {/* Grid */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: 22 }}>
+      <div className="marketplace-grid">
         {filtered.map(pet => (
           <div
             key={pet.id}
-            style={{
-              background: "white",
-              borderRadius: 20,
-              overflow: "hidden",
-              border: "1.5px solid var(--border)",
-              transition: "transform 0.2s, box-shadow 0.2s",
-              cursor: "pointer"
-            }}
-            onMouseEnter={e => { e.currentTarget.style.transform = "translateY(-4px)"; e.currentTarget.style.boxShadow = "var(--shadow-lg)"; }}
-            onMouseLeave={e => { e.currentTarget.style.transform = "translateY(0)"; e.currentTarget.style.boxShadow = "none"; }}
+            className="marketplace-card"
+            onClick={() => setSelected(pet.id)}
           >
             {/* Image */}
-            <div style={{
-              height: 180, background: pet.color,
-              position: "relative", overflow: "hidden"
-            }}>
-              <img src={pet.imgUrl} alt={pet.name} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+            <div className="marketplace-card-img-container" style={{ background: pet.color }}>
+              <img src={pet.imgUrl} alt={pet.name} />
               <button
                 onClick={e => { e.stopPropagation(); toggleWishlist(pet.id); }}
-                style={{
-                  position: "absolute", top: 12, right: 12,
-                  background: "white", border: "none", borderRadius: "50%",
-                  width: 34, height: 34, fontSize: 18, cursor: "pointer",
-                  boxShadow: "0 2px 8px rgba(0,0,0,0.1)", display: "flex", alignItems: "center", justifyContent: "center"
-                }}
+                className="marketplace-wishlist-btn"
               >{wishlist.includes(pet.id) ? "❤️" : "🤍"}</button>
               {pet.vaccinated && (
-                <div style={{
-                  position: "absolute", bottom: 10, left: 10,
-                  background: "#1A7A3E", color: "white",
-                  padding: "3px 10px", borderRadius: 20, fontSize: 11, fontWeight: 700
-                }}>✓ Vaccinated</div>
+                <div className="marketplace-vaccinated-badge">✓ Vaccinated</div>
               )}
             </div>
 
             {/* Info */}
-            <div style={{ padding: "16px 18px" }}>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 6 }}>
+            <div className="marketplace-card-info">
+              <div className="marketplace-card-header">
                 <div>
-                  <div style={{ fontFamily: "Fraunces,serif", fontSize: 18, fontWeight: 600 }}>{pet.name}</div>
-                  <div style={{ fontSize: 13, color: "var(--text-muted)" }}>{pet.breed} • {pet.gender}</div>
+                  <div className="marketplace-card-title">{pet.name}</div>
+                  <div className="marketplace-card-subtitle">{pet.breed} • {pet.gender}</div>
                 </div>
-                <div style={{ fontFamily: "Fraunces,serif", fontSize: 18, fontWeight: 700, color: "var(--amber)" }}>
+                <div className="marketplace-card-price">
                   ₹{pet.price.toLocaleString()}
                 </div>
               </div>
-              <div style={{ fontSize: 12, color: "var(--text-muted)", marginBottom: 14 }}>
+              <div className="marketplace-card-details">
                 📍 {pet.location} &nbsp;•&nbsp; 🎂 {pet.age}
               </div>
-              <div style={{ fontSize: 12, color: "var(--text-muted)", marginBottom: 14 }}>
+              <div className="marketplace-card-details">
                 🏪 {pet.seller}
               </div>
-              <button
-                className="btn-primary"
-                style={{ width: "100%", padding: "10px" }}
-                onClick={() => setSelected(pet.id)}
-              >View Details</button>
+              <button className="btn-primary marketplace-card-btn">View Details</button>
             </div>
           </div>
         ))}
@@ -150,42 +127,35 @@ export default function MarketPlace({ user, openAuth }) {
 
       {/* Detail Modal */}
       {selectedPet && (
-        <div style={{
-          position: "fixed", inset: 0, background: "rgba(28,26,22,0.5)",
-          zIndex: 200, display: "flex", alignItems: "center", justifyContent: "center",
-          padding: 24
-        }} onClick={() => setSelected(null)}>
+        <div className="marketplace-modal-overlay" onClick={() => setSelected(null)}>
           <div
-            style={{ background: "white", borderRadius: 24, maxWidth: 500, width: "100%", overflow: "hidden", maxHeight: "90vh", overflowY: "auto" }}
+            className="marketplace-modal-content"
             onClick={e => e.stopPropagation()}
           >
-            <div style={{
-              height: 300, background: selectedPet.color,
-              position: "relative", overflow: "hidden"
-            }}>
-              <img src={selectedPet.imgUrl} alt={selectedPet.name} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+            <div className="marketplace-modal-img-container" style={{ background: selectedPet.color }}>
+              <img src={selectedPet.imgUrl} alt={selectedPet.name} />
             </div>
-            <div style={{ padding: 28 }}>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
-                <h3 style={{ fontFamily: "Fraunces,serif", fontSize: 26, fontWeight: 700 }}>{selectedPet.name}</h3>
-                <span style={{ fontFamily: "Fraunces,serif", fontSize: 24, fontWeight: 700, color: "var(--amber)" }}>
+            <div className="marketplace-modal-body">
+              <div className="marketplace-modal-header">
+                <h3 className="marketplace-modal-title">{selectedPet.name}</h3>
+                <span className="marketplace-modal-price">
                   ₹{selectedPet.price.toLocaleString()}
                 </span>
               </div>
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 20 }}>
+              <div className="marketplace-modal-grid">
                 {[["Breed", selectedPet.breed], ["Age", selectedPet.age], ["Gender", selectedPet.gender], ["Location", selectedPet.location], ["Seller", selectedPet.seller], ["Vaccinated", selectedPet.vaccinated ? "Yes ✓" : "No"]].map(([k, v]) => (
-                  <div key={k} style={{ background: "var(--cream)", borderRadius: 10, padding: "10px 14px" }}>
-                    <div style={{ fontSize: 11, color: "var(--text-muted)", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.05em" }}>{k}</div>
-                    <div style={{ fontSize: 14, fontWeight: 500, marginTop: 2 }}>{v}</div>
+                  <div key={k} className="marketplace-modal-info-box">
+                    <div className="marketplace-modal-info-label">{k}</div>
+                    <div className="marketplace-modal-info-value">{v}</div>
                   </div>
                 ))}
               </div>
-              <div style={{ display: "flex", gap: 12 }}>
-                <button className="btn-primary" style={{ flex: 1, padding: "12px" }}
+              <div className="marketplace-modal-actions">
+                <button className="btn-primary marketplace-modal-contact-btn"
                   onClick={() => { if (!user) { setSelected(null); openAuth("login"); } }}>
                   💬 Contact Seller
                 </button>
-                <button className="btn-outline" style={{ padding: "12px 18px" }}
+                <button className="btn-outline marketplace-modal-wishlist-btn"
                   onClick={() => toggleWishlist(selectedPet.id)}>
                   {wishlist.includes(selectedPet.id) ? "❤️" : "🤍"}
                 </button>
@@ -197,24 +167,19 @@ export default function MarketPlace({ user, openAuth }) {
 
       {/* Sell Form Modal */}
       {showSellForm && (
-        <div style={{
-          position: "fixed", inset: 0, background: "rgba(28,26,22,0.5)",
-          zIndex: 200, display: "flex", alignItems: "center", justifyContent: "center",
-          padding: 24
-        }} onClick={() => setShowSellForm(false)}>
-          <div style={{ background: "white", borderRadius: 24, maxWidth: 520, width: "100%", padding: 36 }}
-            onClick={e => e.stopPropagation()}>
+        <div className="marketplace-modal-overlay" onClick={() => setShowSellForm(false)}>
+          <div className="marketplace-sell-form-content" onClick={e => e.stopPropagation()}>
             {sellSubmitted ? (
-              <div style={{ textAlign: "center" }}>
-                <div style={{ fontSize: 56, marginBottom: 16 }}>🎊</div>
-                <h3 style={{ fontFamily: "Fraunces,serif", fontSize: 24, marginBottom: 10 }}>Listing Submitted!</h3>
-                <p style={{ color: "var(--text-muted)", marginBottom: 20 }}>Your pet listing is under review and will be live within 24 hours.</p>
+              <div className="marketplace-sell-success">
+                <div className="marketplace-sell-success-icon">🎊</div>
+                <h3 className="marketplace-sell-success-title">Listing Submitted!</h3>
+                <p className="marketplace-sell-success-text">Your pet listing is under review and will be live within 24 hours.</p>
                 <button className="btn-primary" onClick={() => { setShowSellForm(false); setSellSubmitted(false); }}>Done</button>
               </div>
             ) : (
               <>
-                <h3 style={{ fontFamily: "Fraunces,serif", fontSize: 24, marginBottom: 24 }}>List Your Pet</h3>
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+                <h3 className="marketplace-sell-form-title">List Your Pet</h3>
+                <div className="marketplace-sell-form-grid">
                   {[["Pet Name", "name", "e.g. Buddy"], ["Breed", "breed", "e.g. Labrador"], ["Age", "age", "e.g. 3 months"], ["Price (₹)", "price", "e.g. 15000"], ["Location", "location", "e.g. Chennai"], ["Description", "desc", "Health info, traits..."]].map(([label, key, ph]) => (
                     <div key={key} style={{ gridColumn: key === "desc" ? "span 2" : "auto" }}>
                       <label>{label}</label>
@@ -225,9 +190,9 @@ export default function MarketPlace({ user, openAuth }) {
                     </div>
                   ))}
                 </div>
-                <div style={{ display: "flex", gap: 12, marginTop: 24 }}>
-                  <button className="btn-outline" style={{ flex: 1 }} onClick={() => setShowSellForm(false)}>Cancel</button>
-                  <button className="btn-primary" style={{ flex: 2 }} onClick={() => setSellSubmitted(true)}>Submit Listing</button>
+                <div className="marketplace-sell-form-actions">
+                  <button className="btn-outline marketplace-sell-form-cancel" onClick={() => setShowSellForm(false)}>Cancel</button>
+                  <button className="btn-primary marketplace-sell-form-submit" onClick={() => setSellSubmitted(true)}>Submit Listing</button>
                 </div>
               </>
             )}
